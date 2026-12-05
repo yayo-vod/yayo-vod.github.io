@@ -16,6 +16,8 @@ d.classList.add('js');window.onReady=function(f){done?f():q.push(f)};
 var F=d.fonts;if(F&&F.load){Promise.all(["400 1em \"Saira Stencil One\"","800 1em \"Big Shoulders Display\"","500 1em \"IBM Plex Mono\"","600 1em \"IBM Plex Mono\"","400 1em \"IBM Plex Sans\"","400 1em \"Special Elite\""].map(function(x){return F.load(x,'A')})).then(go,go)}else go();setTimeout(go,2500)})(document.documentElement)
 </script>
 <style>
+html{cursor:default}a,button,[role=button],summary{cursor:pointer}
+
 /* WAR: a blacked-out cinema. Searchlight sweeps film grain; giant stencil title; every film is a poster-size line of type with a graded stamp. No plots, only names. */
 :root{
   --ink:#0a0d08; --ink2:#10150c; --bone:#ece9db; --dim:#a4a791; --faint:rgba(236,233,219,.14);
@@ -186,15 +188,14 @@ html.barOn{--bar:calc(3.5rem + env(safe-area-inset-top,0px))}
 @keyframes slamBox{0%{transform:rotate(-8deg) scale(3);opacity:0}13%{transform:rotate(-8deg) scale(.93);opacity:1}18%{transform:rotate(-9.5deg) scale(1.04)}23%{transform:rotate(-7.5deg) scale(.99)}28%,100%{transform:rotate(-8deg) scale(1)}}
 
 /* tickets get dealt in after a pick */
-@media (prefers-reduced-motion:no-preference){
+@media all{
   #list.deal .row{animation:deal .7s cubic-bezier(.2,.9,.25,1) calc(.35s + var(--i,0) * 85ms) backwards}
   #list.deal .band{animation:bandIn .6s cubic-bezier(.2,.9,.25,1) .2s backwards}
   @keyframes deal{from{opacity:0;transform:translateX(-46px) rotate(-2.2deg) scale(.96)}to{opacity:1;transform:none}}
   @keyframes bandIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 }
-@media (prefers-reduced-motion:reduce){#slam{display:none}.band::before{transition:none}}
 
-@media (prefers-reduced-motion:no-preference){
+@media all{
   .row.tearing .stubl{animation:tearStub .8s cubic-bezier(.3,1.2,.4,1) both}
   .row.tearing .tt{animation:tearBody .8s ease-out both}
   .row.tearing .ttl h3{visibility:visible;animation:titleIn .7s cubic-bezier(.2,.9,.25,1) .3s both}
@@ -218,7 +219,7 @@ html.barOn{--bar:calc(3.5rem + env(safe-area-inset-top,0px))}
   .seal{top:.4rem}
   .ladder{grid-template-columns:repeat(2,1fr)}
 }
-@media (prefers-reduced-motion:no-preference){
+@media all{
   html.ready .hero .kicker,html.ready .ladder,html.ready .tools{animation:fadeIn .8s ease both}
   html.ready .hero h1 .w1{animation:wipe .9s cubic-bezier(.2,.8,.2,1) .05s both}
   html.ready .hero h1 .w2{animation:wipe .9s cubic-bezier(.2,.8,.2,1) .2s both}
@@ -226,7 +227,6 @@ html.barOn{--bar:calc(3.5rem + env(safe-area-inset-top,0px))}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
   @keyframes wipe{from{clip-path:inset(-25% 100% -25% 0)}to{clip-path:inset(-25% -6% -25% 0)}}
 }
-@media (prefers-reduced-motion:reduce){.beam,.grain,.seal svg,.ch.cursor::before,.ch.endcur::after{animation:none}}
 </style>
 </head>
 <body>
@@ -274,7 +274,7 @@ const FILMS=[
 ].map(([t,y,e,k],i)=>({t,y,e,k,r:i+1}));
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let tier='all';
-const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const REDUCED=false;
 
 let TORN=new Set();
 try{TORN=new Set(JSON.parse(localStorage.getItem('yayo-war-torn')||'[]'))}catch(e){}
@@ -367,7 +367,7 @@ ladder();bar();render(false);
 (function(){
   const el=document.getElementById('tg'); if(!el) return;
   const txt=el.textContent.trim();
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.classList.add('ready');return;}
+  
   el.textContent='';
   const spans=[...txt].map(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;el.append(s);return s});
   el.classList.add('ready');

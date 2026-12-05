@@ -18,6 +18,8 @@ d.classList.add('js');window.onReady=function(f){done?f():q.push(f)};
 var F=d.fonts;if(F&&F.load){Promise.all(["400 1em Limelight","400 1em \"Instrument Serif\"","italic 400 1em \"Instrument Serif\"","400 1em \"Saira Stencil One\"","800 1em \"Big Shoulders Display\"","500 1em \"IBM Plex Mono\"","600 1em \"IBM Plex Mono\"","400 1em \"IBM Plex Sans\""].map(function(x){return F.load(x,'A')})).then(go,go)}else go();setTimeout(go,2500)})(document.documentElement)
 </script>
 <style>
+html{cursor:default}a,button,[role=button],summary{cursor:pointer}
+
 /* LOBBY: a theatre marquee with chasing bulbs over a dark foyer; each list is a one-sheet poster. */
 :root{--bg:#0d090a;--cream:#f3e9d2;--dim:#a79c88;--brass:#e7b85a;--wine:#4a0f1c;--faint:rgba(243,233,210,.14);
   --display:"Limelight","Playfair Display",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--body:"IBM Plex Sans",system-ui,sans-serif;color-scheme:dark}
@@ -63,7 +65,7 @@ h1{font:400 clamp(3.6rem,17vw,10.5rem)/.92 var(--display);margin:1.2rem 0 1rem;c
 .rain .p-bottom h2{font:400 1.95rem/1.05 var(--p-cond);text-transform:none;letter-spacing:0}
 .poster>.streaks{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(180deg,transparent,#000 28%,#000 72%,transparent)}
 .poster>.streaks::before{content:"";position:absolute;inset:-35%;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22260%22%20viewBox%3D%220%200%20220%20260%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239cc4ff%22%20stop-opacity%3D%220%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23bcd8ff%22%20stop-opacity%3D%22.9%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e9f3ff%22%20stop-opacity%3D%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%227.6%22%20y%3D%22122.5%22%20width%3D%221.6%22%20height%3D%22112%22%20rx%3D%220.8%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.8%22/%3E%3Crect%20x%3D%2227.1%22%20y%3D%2231.8%22%20width%3D%221.6%22%20height%3D%22112%22%20rx%3D%220.8%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.5%22/%3E%3Crect%20x%3D%2242.8%22%20y%3D%2230.1%22%20width%3D%221%22%20height%3D%2278%22%20rx%3D%220.5%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.8%22/%3E%3Crect%20x%3D%2268.7%22%20y%3D%2294.4%22%20width%3D%221%22%20height%3D%22112%22%20rx%3D%220.5%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.35%22/%3E%3Crect%20x%3D%2280.5%22%20y%3D%22169.6%22%20width%3D%221%22%20height%3D%2262%22%20rx%3D%220.5%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.8%22/%3E%3Crect%20x%3D%22101.6%22%20y%3D%22120.6%22%20width%3D%221.2%22%20height%3D%22112%22%20rx%3D%220.6%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.65%22/%3E%3Crect%20x%3D%22122.0%22%20y%3D%2298.4%22%20width%3D%221.4%22%20height%3D%2246%22%20rx%3D%220.7%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.8%22/%3E%3Crect%20x%3D%22145.0%22%20y%3D%22149.0%22%20width%3D%221.4%22%20height%3D%2246%22%20rx%3D%220.7%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.5%22/%3E%3Crect%20x%3D%22160.1%22%20y%3D%2220.2%22%20width%3D%221%22%20height%3D%2246%22%20rx%3D%220.5%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.8%22/%3E%3Crect%20x%3D%22175.9%22%20y%3D%2271.7%22%20width%3D%221%22%20height%3D%2278%22%20rx%3D%220.5%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.35%22/%3E%3Crect%20x%3D%22195.7%22%20y%3D%22100.9%22%20width%3D%221.6%22%20height%3D%2246%22%20rx%3D%220.8%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.8%22/%3E%3C/svg%3E") 0 0/220px 260px repeat;transform:rotate(14deg)}
-@media (prefers-reduced-motion:no-preference){.poster>.streaks::before{animation:rainfall 2.4s linear infinite}@keyframes rainfall{to{background-position:0 260px}}}
+@media all{.poster>.streaks::before{animation:rainfall 2.4s linear infinite}@keyframes rainfall{to{background-position:0 260px}}}
 .spot{background:radial-gradient(circle 15rem at var(--mx) var(--my),rgba(255,236,176,.26),rgba(255,236,176,.07) 45%,transparent 72%);opacity:.38;transition:opacity .45s}
 .tickets li:hover .spot,.poster:focus-visible .spot{opacity:1}
 .poster>*{position:relative;z-index:1}
@@ -80,7 +82,7 @@ h1{font:400 clamp(3.6rem,17vw,10.5rem)/.92 var(--display);margin:1.2rem 0 1rem;c
 .grainp{position:absolute;inset:-50%;width:200%;height:200%;z-index:0;opacity:.1;mix-blend-mode:screen;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .foot{margin-top:5rem;max-width:40rem;color:var(--dim);font-size:.95rem;padding-top:1.2rem;border-top:1px solid var(--faint)}
 
-@media (prefers-reduced-motion:no-preference){
+@media all{
   .bulbs.o{animation:chase 1.2s steps(1) infinite}
   .bulbs.a{animation:chase2 1.2s steps(1) infinite}
   @keyframes chase{0%{opacity:.18}50%{opacity:1}}
@@ -91,7 +93,6 @@ h1{font:400 clamp(3.6rem,17vw,10.5rem)/.92 var(--display);margin:1.2rem 0 1rem;c
   html.ready .now{animation-delay:.25s}html.ready .tickets{animation-delay:.4s}html.ready .foot{animation-delay:.55s}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 }
-@media (prefers-reduced-motion:reduce){.grain{animation:none}.poster{transform:none!important}}
 
 .how{margin-top:clamp(3.5rem,8vw,5.5rem)}
 .how h2{display:flex;align-items:center;gap:1.2rem;margin:0 0 1.5rem;font:600 .8rem/1 var(--mono);letter-spacing:.34em;text-transform:uppercase;color:var(--brass)}
@@ -115,7 +116,7 @@ h1{font:400 clamp(3.6rem,17vw,10.5rem)/.92 var(--display);margin:1.2rem 0 1rem;c
   .step+.step::after{left:auto;right:-.75rem;transform:none;clip-path:inset(0 50% 0 0)}
   .step{grid-template-columns:auto 1fr;padding:1.2rem 1.3rem}
 }
-@media (prefers-reduced-motion:no-preference){html.ready .how{animation:fadeIn .9s ease .7s both}}
+@media all{html.ready .how{animation:fadeIn .9s ease .7s both}}
 </style>
 </head>
 <body>
@@ -168,8 +169,7 @@ h1{font:400 clamp(3.6rem,17vw,10.5rem)/.92 var(--display);margin:1.2rem 0 1rem;c
 </div>
 <script>
 (function(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  document.querySelectorAll('.tickets li').forEach(li=>{
+    document.querySelectorAll('.tickets li').forEach(li=>{
     const p=li.querySelector('.poster'),cl=v=>Math.max(0,Math.min(1,v));
     li.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')p.classList.add('live')});
     li.addEventListener('pointermove',e=>{

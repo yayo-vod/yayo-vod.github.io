@@ -16,6 +16,8 @@ d.classList.add('js');window.onReady=function(f){done?f():q.push(f)};
 var F=d.fonts;if(F&&F.load){Promise.all(["400 1em \"Instrument Serif\"","italic 400 1em \"Instrument Serif\"","400 1em \"DM Sans\"","500 1em \"DM Sans\"","500 1em \"DM Mono\""].map(function(x){return F.load(x,'A')})).then(go,go)}else go();setTimeout(go,2500)})(document.documentElement)
 </script>
 <style>
+html{cursor:default}a,button,[role=button],summary{cursor:pointer}
+
 /* RAIN ON GLASS: a night window. Warm amber light is the only colour that is not blue. Drops run down the pane, tickets sit in the fog, and tearing one wipes the fog away. */
 :root{
   --night:#070c14; --deep:#0e1726; --navy:#14223a; --mist:#dce6f2; --dim:#8fa3bb; --faint:rgba(220,230,242,.14);
@@ -182,7 +184,6 @@ html.barOn{--bar:calc(3.5rem + env(safe-area-inset-top,0px))}
 #surge span{font:500 .8rem/1 var(--mono);letter-spacing:.34em;text-transform:uppercase;color:var(--dim)}
 @keyframes surgeWrap{0%{opacity:0}14%,64%{opacity:1}100%{opacity:0}}
 @keyframes surgeIn{0%{filter:blur(18px);transform:scale(1.08);opacity:0}22%{filter:blur(0);transform:none;opacity:1}100%{filter:blur(0);transform:scale(.98)}}
-@media (prefers-reduced-motion:reduce){#surge{display:none}}
 
 .empty{padding:3rem 0;font:italic 400 1.3rem/1.4 var(--serif);color:var(--dim)}
 .foot{margin-top:5rem;padding:1.4rem 1.5rem;background:rgba(7,12,20,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--faint);border-radius:16px;display:grid;gap:.7rem;max-width:44rem;color:#aebed3;font-size:.95rem}
@@ -192,7 +193,7 @@ html.barOn{--bar:calc(3.5rem + env(safe-area-inset-top,0px))}
   .row{--cut:.62rem}.fog{font-size:.95rem;gap:.4rem}.code{width:3.2rem;right:.75rem;bottom:.7rem}
   .used{font-size:1rem;right:.7rem;bottom:.55rem;padding:.15rem .6rem}.tt{padding-bottom:2.4rem}.scale{grid-template-columns:repeat(2,1fr)}
   }
-@media (prefers-reduced-motion:no-preference){
+@media all{
   html.ready .kicker,html.ready .tools,html.ready .scale{animation:fadeIn .9s ease both}
   html.ready h1 .l1{animation:fadeIn 1s ease .05s both}html.ready h1 .l2{animation:fadeIn 1.4s ease .25s both}
   html.ready .lead span{animation:fadeIn 1s ease both}html.ready .lead span:nth-child(1){animation-delay:.9s}html.ready .lead span:nth-child(2){animation-delay:1.5s}html.ready .lead span:nth-child(3){animation-delay:2.2s}
@@ -216,7 +217,6 @@ html.barOn{--bar:calc(3.5rem + env(safe-area-inset-top,0px))}
   @keyframes usedIn{from{opacity:0;transform:rotate(-6deg) scale(1.9)}to{opacity:.95;transform:rotate(-6deg) scale(1)}}
   @keyframes codeOut{from{opacity:.3;clip-path:inset(0 0 0 0)}to{opacity:0;clip-path:inset(0 0 0 100%)}}
 }
-@media (prefers-reduced-motion:reduce){.bk,.cloud,.rays,.tear{animation:none}.band::before{transition:none}}
 </style>
 </head>
 <body>
@@ -270,7 +270,7 @@ const FILMS=[
  ['Yes Man',2008,'Comedy, Romance']
 ].map(([t,y,k],i)=>({t,y,k:k||'Film',r:i+1,b:BANDS.findIndex(b=>i+1>=b.from&&i+1<=b.to)}));
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const REDUCED=false;
 const ic=(i,extra='')=>`<span class="ic lv${i} ${extra}" aria-hidden="true">${ICONS[BANDS[i].icon]}</span>`;
 let tier='all',TORN=new Set();
 try{TORN=new Set(JSON.parse(localStorage.getItem('yayo-devastating-torn-v2')||'[]'))}catch(e){}
