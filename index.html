@@ -18,7 +18,7 @@ d.classList.add('js');window.onReady=function(f){done?f():q.push(f)};
 var F=d.fonts;if(F&&F.load){Promise.all(["400 1em Limelight","400 1em \"Instrument Serif\"","italic 400 1em \"Instrument Serif\"","400 1em \"Saira Stencil One\"","800 1em \"Big Shoulders Display\"","500 1em \"IBM Plex Mono\"","600 1em \"IBM Plex Mono\"","400 1em \"IBM Plex Sans\""].map(function(x){return F.load(x,'A')})).then(go,go)}else go();setTimeout(go,2500)})(document.documentElement)
 </script>
 <style>
-html,html *{cursor:pointer!important;-webkit-user-select:none;user-select:none}
+html{cursor:default}html *{cursor:inherit!important;-webkit-user-select:none;user-select:none}html.on-text{cursor:pointer}
 .row.torn .ticket h3{-webkit-user-select:text;user-select:text}
 
 /* LOBBY: a theatre marquee with chasing bulbs over a dark foyer; each list is a one-sheet poster. */
@@ -181,6 +181,25 @@ h1{font:400 clamp(3.6rem,17vw,10.5rem)/.92 var(--display);margin:1.2rem 0 1rem;c
     });
     li.addEventListener('pointerleave',()=>{p.classList.remove('live');['--rx','--ry'].forEach(k=>p.style.setProperty(k,'0'));p.style.setProperty('--mx','28%');p.style.setProperty('--my','22%')});
   });
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement,lx=-1,ly=-1,on=false,rg=document.createRange();
+  function hit(x,y){
+    var el=document.elementFromPoint(x,y);if(!el)return false;
+    for(var n=el.firstChild;n;n=n.nextSibling){
+      if(n.nodeType!==3||!/\S/.test(n.nodeValue))continue;
+      rg.selectNodeContents(n);var rs=rg.getClientRects();
+      for(var i=0;i<rs.length;i++){var r=rs[i];if(x>=r.left-1&&x<=r.right+1&&y>=r.top-1&&y<=r.bottom+1)return true}
+    }
+    return false;
+  }
+  function upd(){if(lx<0)return;var v=hit(lx,ly);if(v!==on){on=v;root.classList.toggle('on-text',v)}}
+  addEventListener('pointermove',function(e){lx=e.clientX;ly=e.clientY;upd()},{passive:true,capture:true});
+  addEventListener('scroll',upd,{passive:true});
+  document.addEventListener('pointerleave',function(){lx=-1;if(on){on=false;root.classList.remove('on-text')}});
+  setInterval(upd,120);
 })();
 </script>
 </body>

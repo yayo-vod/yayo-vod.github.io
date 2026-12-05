@@ -16,7 +16,7 @@ d.classList.add('js');window.onReady=function(f){done?f():q.push(f)};
 var F=d.fonts;if(F&&F.load){Promise.all(["400 1em \"Instrument Serif\"","italic 400 1em \"Instrument Serif\"","400 1em \"DM Sans\"","500 1em \"DM Sans\"","500 1em \"DM Mono\""].map(function(x){return F.load(x,'A')})).then(go,go)}else go();setTimeout(go,2500)})(document.documentElement)
 </script>
 <style>
-html,html *{cursor:pointer!important;-webkit-user-select:none;user-select:none}
+html{cursor:default}html *{cursor:inherit!important;-webkit-user-select:none;user-select:none}html.on-text{cursor:pointer}
 .row.torn .ticket h3{-webkit-user-select:text;user-select:text}
 
 /* RAIN ON GLASS: a night window. Warm amber light is the only colour that is not blue. Drops run down the pane, tickets sit in the fog, and tearing one wipes the fog away. */
@@ -398,6 +398,25 @@ addEventListener('scroll',()=>{if(stuckBands.f)return;stuckBands.f=requestAnimat
 addEventListener('resize',stuckBands);
 let st=0;addEventListener('scroll',()=>{if(st)return;st=requestAnimationFrame(()=>{st=0;updateLevel()})},{passive:true});
 updateLevel();
+</script>
+<script>
+(function(){
+  var root=document.documentElement,lx=-1,ly=-1,on=false,rg=document.createRange();
+  function hit(x,y){
+    var el=document.elementFromPoint(x,y);if(!el)return false;
+    for(var n=el.firstChild;n;n=n.nextSibling){
+      if(n.nodeType!==3||!/\S/.test(n.nodeValue))continue;
+      rg.selectNodeContents(n);var rs=rg.getClientRects();
+      for(var i=0;i<rs.length;i++){var r=rs[i];if(x>=r.left-1&&x<=r.right+1&&y>=r.top-1&&y<=r.bottom+1)return true}
+    }
+    return false;
+  }
+  function upd(){if(lx<0)return;var v=hit(lx,ly);if(v!==on){on=v;root.classList.toggle('on-text',v)}}
+  addEventListener('pointermove',function(e){lx=e.clientX;ly=e.clientY;upd()},{passive:true,capture:true});
+  addEventListener('scroll',upd,{passive:true});
+  document.addEventListener('pointerleave',function(){lx=-1;if(on){on=false;root.classList.remove('on-text')}});
+  setInterval(upd,120);
+})();
 </script>
 </body>
 </html>
