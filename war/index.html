@@ -16,7 +16,8 @@ d.classList.add('js');window.onReady=function(f){done?f():q.push(f)};
 var F=d.fonts;if(F&&F.load){Promise.all(["400 1em \"Saira Stencil One\"","800 1em \"Big Shoulders Display\"","500 1em \"IBM Plex Mono\"","600 1em \"IBM Plex Mono\"","400 1em \"IBM Plex Sans\"","400 1em \"Special Elite\""].map(function(x){return F.load(x,'A')})).then(go,go)}else go();setTimeout(go,2500)})(document.documentElement)
 </script>
 <style>
-html{cursor:default}a,button,[role=button],summary{cursor:pointer}
+html,html *{cursor:pointer!important;-webkit-user-select:none;user-select:none}
+.row.torn .ticket h3{-webkit-user-select:text;user-select:text}
 
 /* WAR: a blacked-out cinema. Searchlight sweeps film grain; giant stencil title; every film is a poster-size line of type with a graded stamp. No plots, only names. */
 :root{
@@ -266,7 +267,7 @@ const TIERS=[
  {g:'D',name:'History, rewritten',blurb:'It looks real. It is not.',fill:2},
  {g:'E',name:'Not historical',blurb:'The war is only the setting.',fill:1}];
 const FILMS=[
- ['Valkyrie',2008,'WWII',0],["Irena's Vow",2023,'WWII',0],['Glory',1989,'US Civil War',0],["Charlie Wilson's War",2007,'Cold War',0],['The Imitation Game',2014,'WWII',0],
+ ['Valkyrie',2008,'WWII',0],["Irena's Vow",2023,'WWII',0],['Nuremberg',2025,'WWII',0],['Glory',1989,'US Civil War',0],["Charlie Wilson's War",2007,'Cold War',0],['The Imitation Game',2014,'WWII',0],
  ['The Forgotten Battle',2020,'WWII',1],['Saving Private Ryan',1998,'WWII',1],['Fury',2014,'WWII',1],['Greyhound',2020,'WWII',1],['1917',2019,'WWI',1],
  ['War Machine',2017,'Afghanistan',2],['Legends of the Fall',1994,'WWI era',2],['Allied',2016,'WWII',2],['Forrest Gump',1994,'Vietnam era',2],
  ['Inglourious Basterds',2009,'WWII',3],
@@ -277,8 +278,8 @@ let tier='all';
 const REDUCED=false;
 
 let TORN=new Set();
-try{TORN=new Set(JSON.parse(localStorage.getItem('yayo-war-torn')||'[]'))}catch(e){}
-const saveTorn=()=>{try{localStorage.setItem('yayo-war-torn',JSON.stringify([...TORN]))}catch(e){}};
+try{TORN=new Set(JSON.parse(localStorage.getItem('yayo-war-torn-v2')||'[]'))}catch(e){}
+const saveTorn=()=>{try{localStorage.setItem('yayo-war-torn-v2',JSON.stringify([...TORN]))}catch(e){}};
 function ticketLabel(f,t,torn){
   const base=`Ticket ${f.r}, grade ${t.g}, ${t.name}. ${f.e}${f.y?', '+f.y:''}.`;
   return esc(torn?`${f.t}. ${base}`:`${base} Title hidden. Activate to tear the ticket and reveal it.`);
@@ -295,8 +296,8 @@ function bits(li){
   }
 }
 function tear(li,animate){
-  const r=+li.dataset.r;if(TORN.has(r))return;
-  TORN.add(r);saveTorn();
+  const r=+li.dataset.r,f0=FILMS.find(x=>x.r===r);if(TORN.has(f0.t))return;
+  TORN.add(f0.t);saveTorn();
   const f=FILMS.find(x=>x.r===r),t=TIERS[f.k],tk=li.querySelector('.ticket');
   tk.setAttribute('aria-pressed','true');tk.setAttribute('aria-label',ticketLabel(f,t,true).replace(/&amp;/g,'&'));
   if(animate&&!REDUCED){
@@ -352,7 +353,7 @@ function render(deal){
     const dim=ti>=3?' dim':'';
     const pips=Array.from({length:5},(_,k)=>`<i class="${k<t.fill?'on':''}"></i>`).join('');
     html+=`<section class="tier" aria-labelledby="h${ti}"><h2 class="band" id="h${ti}"><span class="gl" aria-hidden="true">${t.g}</span><span class="nm">Grade ${t.g}: ${esc(t.name)}</span><span class="bl">${esc(t.blurb)}</span><span class="ct">${rows.length} ${rows.length===1?'film':'films'}</span></h2><ol>`+
-    rows.map(f=>{const torn=TORN.has(f.r);return `<li class="row${dim}${torn?' torn':''}" style="--i:${n++}" data-r="${f.r}"><div class="ticket" role="button" tabindex="0" aria-pressed="${torn}" aria-label="${ticketLabel(f,t,torn)}"><div class="stubl"><small>No.</small><span class="rk">${String(f.r).padStart(2,'0')}</span></div><div class="tt"><div class="ttl"><h3>${esc(f.t)}</h3><span class="redact" aria-hidden="true">Tear to reveal</span></div><p class="meta"><span>${esc(f.e)}</span>${f.y?`<span>${f.y}</span>`:''}</p><i class="code" aria-hidden="true"></i><span class="used" aria-hidden="true">Admitted</span></div><div class="stubr" aria-hidden="true"><small>Grade</small><b>${t.g}</b><span class="pips">${pips}</span></div></div></li>`}).join('')+`</ol></section>`;
+    rows.map(f=>{const torn=TORN.has(f.t);return `<li class="row${dim}${torn?' torn':''}" style="--i:${n++}" data-r="${f.r}"><div class="ticket" role="button" tabindex="0" aria-pressed="${torn}" aria-label="${ticketLabel(f,t,torn)}"><div class="stubl"><small>No.</small><span class="rk">${String(f.r).padStart(2,'0')}</span></div><div class="tt"><div class="ttl"><h3>${esc(f.t)}</h3><span class="redact" aria-hidden="true">Tear to reveal</span></div><p class="meta"><span>${esc(f.e)}</span>${f.y?`<span>${f.y}</span>`:''}</p><i class="code" aria-hidden="true"></i><span class="used" aria-hidden="true">Admitted</span></div><div class="stubr" aria-hidden="true"><small>Grade</small><b>${t.g}</b><span class="pips">${pips}</span></div></div></li>`}).join('')+`</ol></section>`;
   });
   list.innerHTML=html||'<p class="empty">Nothing here. Pick another grade.</p>';
   requestAnimationFrame(stuckBands);clearTimeout(render.t);if(deal)render.t=setTimeout(()=>list.classList.remove('deal'),2600);

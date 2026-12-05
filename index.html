@@ -18,7 +18,8 @@ d.classList.add('js');window.onReady=function(f){done?f():q.push(f)};
 var F=d.fonts;if(F&&F.load){Promise.all(["400 1em Limelight","400 1em \"Instrument Serif\"","italic 400 1em \"Instrument Serif\"","400 1em \"Saira Stencil One\"","800 1em \"Big Shoulders Display\"","500 1em \"IBM Plex Mono\"","600 1em \"IBM Plex Mono\"","400 1em \"IBM Plex Sans\""].map(function(x){return F.load(x,'A')})).then(go,go)}else go();setTimeout(go,2500)})(document.documentElement)
 </script>
 <style>
-html{cursor:default}a,button,[role=button],summary{cursor:pointer}
+html,html *{cursor:pointer!important;-webkit-user-select:none;user-select:none}
+.row.torn .ticket h3{-webkit-user-select:text;user-select:text}
 
 /* LOBBY: a theatre marquee with chasing bulbs over a dark foyer; each list is a one-sheet poster. */
 :root{--bg:#0d090a;--cream:#f3e9d2;--dim:#a79c88;--brass:#e7b85a;--wine:#4a0f1c;--faint:rgba(243,233,210,.14);
@@ -135,7 +136,7 @@ h1{font:400 clamp(3.6rem,17vw,10.5rem)/.92 var(--display);margin:1.2rem 0 1rem;c
   <ul class="tickets">
     <li><a class="poster war" href="war/">
       <i class="grainp" aria-hidden="true"></i><i class="spot" aria-hidden="true"></i>
-      <div class="p-top"><span>List 01</span><span>21 films</span></div>
+      <div class="p-top"><span>List 01</span><span>22 films</span></div>
       <div class="p-word" aria-hidden="true">War<i>.</i></div>
       <div class="p-bottom">
         <h2>War films,<br>most reliable first</h2>
@@ -144,7 +145,7 @@ h1{font:400 clamp(3.6rem,17vw,10.5rem)/.92 var(--display);margin:1.2rem 0 1rem;c
       </div></a></li>
     <li><a class="poster rain" href="devastating/">
       <i class="grainp" aria-hidden="true"></i><i class="streaks" aria-hidden="true"></i><i class="spot" aria-hidden="true"></i>
-      <div class="p-top"><span>List 02</span><span>31 titles</span></div>
+      <div class="p-top"><span>List 02</span><span>33 titles</span></div>
       <div class="p-word" aria-hidden="true">Tears<i>.</i></div>
       <div class="p-bottom">
         <h2>Emotionally devastating, ranked</h2>
